@@ -10,7 +10,7 @@ import SwiftUI
 struct ContentView: View {
     
         private var symbols = ["apple", "star", "cherry"]
-        @State private var numbers = [0, 0, 0]
+        @State private var numbers = [1, 2, 0]
         @State private var credits = 1000
         private var betAmount = 5
         
@@ -57,6 +57,7 @@ struct ContentView: View {
                 Spacer()
                 
                 //Cards
+                
                 HStack {
                     Spacer()
                     
@@ -86,17 +87,11 @@ struct ContentView: View {
                     
                // change the images
                     
-                    self.numbers[0] =
-                    Int.random(in:
-                                0...self.symbols.count, -1)
+                    self.numbers[0] = Int.random(in: 0...self.symbols.count - 1)
                     
-                    self.numbers[1] =
-                    Int.random(in:
-                                0...self.symbols.count, -1)
+                    self.numbers[1] = Int.random(in: 0...self.symbols.count - 1)
+                    self.numbers[2] = Int.random(in: 0...self.symbols.count - 1)
                     
-                    self.numbers[2] =
-                    Int.random(in:
-                                0...self.symbols.count, -1)
                     
                     // check winning
                     if self.numbers[0] == self.numbers[1]
